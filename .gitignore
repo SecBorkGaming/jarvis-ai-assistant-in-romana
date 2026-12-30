@@ -12,3 +12,4 @@ __pycache__/
 *.pyc
 patch_*.py
 fix_*.py
+config.json
