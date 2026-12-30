@@ -1,4 +1,4 @@
-﻿# Jarvis AI Assistant (v0.1 Beta)
+# Jarvis AI Assistant (v0.1 Beta)
 
 > **Atentie:** Acesta este un **produs brut, nefinalizat**, aflat in dezvoltare activa. Momentan proiectul este in **limba romana**; pe viitor va aparea si o varianta in **limba engleza**.
 
@@ -35,11 +35,18 @@ Un asistent AI local construit in Python pe Windows, care ruleaza offline folosi
 ---
 
 ## Link-uri si resurse folosite
+- **Python 3.12+:** https://www.python.org/downloads/
 - **Ollama (modele AI locale):** https://ollama.com/download/windows
 - **Piper TTS (voce offline):** https://github.com/rhasspy/piper | https://github.com/OHF-Voice/piper1-gpl
 - **Voci Piper (inclusiv ro_RO-mihai-medium):** https://huggingface.co/rhasspy/piper-voices
 - **yt-dlp:** https://pypi.org/project/yt-dlp/
 - **youtube-transcript-api:** https://pypi.org/project/youtube-transcript-api/
+- **SpeechRecognition:** https://pypi.org/project/SpeechRecognition/
+- **PyAudio:** https://pypi.org/project/PyAudio/
+- **pygame:** https://pypi.org/project/pygame/
+- **pydirectinput:** https://pypi.org/project/PyDirectInput/
+- **winsdk:** https://pypi.org/project/winsdk/
+- **requests:** https://pypi.org/project/requests/
 
 ---
 
@@ -50,4 +57,3 @@ Un asistent AI local construit in Python pe Windows, care ruleaza offline folosi
    `python -m venv jarvis-env`
    `.\jarvis-env\Scripts\python.exe -m pip install -r requirements.txt`
 4. Porneste cu dublu-click pe `start_jarvis.bat` (deschide automat atat consola principala, cat si fereastra **Jarvis - Live Logs**).
-
