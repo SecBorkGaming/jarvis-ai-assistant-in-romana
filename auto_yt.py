@@ -1,4 +1,5 @@
-﻿import os, re, time, threading, webbrowser, requests, yt_dlp
+import os, re, time, threading, webbrowser, requests, yt_dlp
+from ai_brain import ask_ai
 from youtube_transcript_api import YouTubeTranscriptApi
 from datetime import datetime
 
@@ -36,7 +37,6 @@ def clean_text_for_speech(text):
 def extract_yt_id(text):
     m = re.search(r"(?:v=|youtu\.be/|shorts/)([A-Za-z0-9_-]{11})", text or "")
     return m.group(1) if m else None
-
 
 def get_media_is_playing():
     try:
@@ -130,26 +130,15 @@ def search_and_learn(query, open_browser=True):
         )
 
     try:
-        log_live("[AUTO_YT] Trimit la Ollama (my-ai) sa extraga ideile...")
-        resp = requests.post(
-            "http://localhost:11434/api/generate",
-            json={
-                "model": "my-ai",
-                "prompt": prompt,
-                "stream": False,
-                "think": False,
-                "options": {"num_thread": 12, "num_ctx": 4096, "num_predict": 250},
-            },
-            timeout=120,
-        )
-        raw = resp.json().get("response", "").strip()
+        log_live("[AUTO_YT] Trimit la AI (ai_brain) sa extraga ideile...")
+        raw = ask_ai(prompt)
         summary = clean_text_for_speech(raw)
         if not summary:
             summary = "Am parcurs videoclipul, dar nu am putut extrage idei clare."
         log_live(f"[AUTO_YT] Invatat: {summary}")
     except Exception as e:
-        log_live(f"[AUTO_YT] Eroare Ollama: {e}")
-        return f"Am deschis videoclipul {title}, dar Ollama a dat eroare: {e}"
+        log_live(f"[AUTO_YT] Eroare AI: {e}")
+        return f"Am deschis videoclipul {title}, dar AI-ul a dat eroare: {e}"
 
     with open(MEM_FILE, "a", encoding="utf-8") as f:
         f.write(f"\n=== [{query}] {title} ({url}) ===\n{summary}\n")
