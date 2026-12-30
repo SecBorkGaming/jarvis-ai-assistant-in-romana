@@ -1,0 +1,14 @@
+﻿jarvis-env/
+venv/
+.venv/
+jarvis_logs.txt
+jarvis_thoughts.txt
+jarvis_learned.txt
+jarvis_memory*
+jarvis_reply.*
+_jarvis_*
+piper_voices/
+__pycache__/
+*.pyc
+patch_*.py
+fix_*.py

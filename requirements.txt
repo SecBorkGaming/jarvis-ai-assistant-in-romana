@@ -1,0 +1,9 @@
+﻿requests
+SpeechRecognition
+pyaudio
+yt-dlp
+youtube-transcript-api
+piper-tts
+pygame
+pydirectinput
+winsdk
